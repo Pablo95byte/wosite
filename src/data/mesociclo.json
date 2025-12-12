@@ -1,0 +1,542 @@
+{
+  "mesociclo": {
+    "nome": "Mesociclo Ipertrofia",
+    "durata_settimane": 6,
+    "tipo": "Ipertrofia con mantenimento forza",
+    "split": "Upper/Lower 4 giorni",
+    "obiettivi": [
+      "Ipertrofia (costruzione muscolare)",
+      "Recupero dai carichi pesanti",
+      "Mantenimento della forza",
+      "Correzione punto debole (Front Squat)",
+      "Apprendimento autoregolazione RIR"
+    ]
+  },
+  "atleta": {
+    "massimali": {
+      "squat": { "valore": 165, "unita": "kg" },
+      "panca": { "valore": 112, "unita": "kg" },
+      "stacco": { "valore": 180, "unita": "kg" }
+    },
+    "carichi_lavoro": {
+      "squat": { "valore": 125, "percentuale": 75, "unita": "kg" },
+      "panca": { "valore": 85, "percentuale": 75, "unita": "kg" },
+      "rdl": { "valore": 107.5, "percentuale": 60, "unita": "kg" }
+    }
+  },
+  "progressione": {
+    "logica": {
+      "carico": "Stabile per tutto il mesociclo (75% compound, 60% RDL)",
+      "volume": "Progressivo (+serie nelle settimane centrali)",
+      "rir": "Decrescente (4→3→2→1 = sempre più vicino al cedimento)",
+      "autoregolazione": "Se RIR reale > target per 2+ settimane → aumenta carico +2.5kg"
+    },
+    "settimane": [
+      {
+        "settimana": 1,
+        "carico_percentuale": 75,
+        "serie_compound": 3,
+        "rir_compound": 4,
+        "rir_isolation": 3,
+        "focus": "Base - tecnica e connessione",
+        "deload": false
+      },
+      {
+        "settimana": 2,
+        "carico_percentuale": 75,
+        "serie_compound": 3,
+        "rir_compound": 3,
+        "rir_isolation": 2,
+        "focus": "Aumento impegno",
+        "deload": false
+      },
+      {
+        "settimana": 3,
+        "carico_percentuale": 75,
+        "serie_compound": 4,
+        "rir_compound": 3,
+        "rir_isolation": 2,
+        "focus": "Aumento volume",
+        "deload": false
+      },
+      {
+        "settimana": 4,
+        "carico_percentuale": 75,
+        "serie_compound": 4,
+        "rir_compound": 2,
+        "rir_isolation": 1,
+        "focus": "Push - vicino al limite",
+        "deload": false
+      },
+      {
+        "settimana": 5,
+        "carico_percentuale": 75,
+        "serie_compound": 4,
+        "rir_compound": 1,
+        "rir_isolation": 0,
+        "focus": "Overreaching funzionale",
+        "deload": false
+      },
+      {
+        "settimana": 6,
+        "carico_percentuale": 65,
+        "serie_compound": 2,
+        "rir_compound": 5,
+        "rir_isolation": 5,
+        "focus": "DELOAD - recupero",
+        "deload": true
+      }
+    ]
+  },
+  "parametri": {
+    "recupero": [
+      { "tipo": "Compound pesanti", "esempi": "Squat, Panca, RDL", "secondi_min": 120, "secondi_max": 240 },
+      { "tipo": "Compound secondari", "esempi": "Leg Press, Row", "secondi_min": 120, "secondi_max": 180 },
+      { "tipo": "Isolamento", "esempi": "Leg Ext, Curl, Fly", "secondi_min": 60, "secondi_max": 90 },
+      { "tipo": "Isolamento leggero", "esempi": "Lateral, Face Pull", "secondi_min": 30, "secondi_max": 60 }
+    ],
+    "cadenza": [
+      { "tipo": "Compound", "tempo": "2-3/0-1/1-2", "eccentrica": 2.5, "pausa": 0.5, "concentrica": 1.5, "note": "Eccentrica controllata, concentrica esplosiva" },
+      { "tipo": "Isolamento", "tempo": "2-3/1/1-2", "eccentrica": 2.5, "pausa": 1, "concentrica": 1.5, "note": "Pausa in contrazione per connessione" },
+      { "tipo": "Stretch-focused", "tempo": "3/1/2", "eccentrica": 3, "pausa": 1, "concentrica": 2, "note": "Enfasi sullo stretch sotto carico" }
+    ],
+    "volume_settimanale": {
+      "quadricipiti": [10, 12, 14, 16, 16, 8],
+      "petto": [10, 12, 14, 14, 16, 8],
+      "dorsali": [10, 12, 14, 16, 16, 8],
+      "posterior_chain": [8, 10, 12, 12, 14, 6],
+      "spalle_braccia": [6, 8, 10, 10, 12, 6]
+    }
+  },
+  "warmup": {
+    "generale": {
+      "durata_minuti": "5-10",
+      "attivita": [
+        "3-5 min cardio leggero (bike, camminata inclinata)",
+        "Mobilità dinamica: rotazioni spalle, anche, caviglie",
+        "Attivazione: band pull-apart, glute bridge, dead bug"
+      ]
+    },
+    "squat": {
+      "carico_lavoro_kg": 125,
+      "serie": [
+        { "serie": 1, "carico_kg": 20, "percentuale": null, "ripetizioni": "10-15", "recupero_sec": 60, "obiettivo": "Mobilità, sentire il movimento" },
+        { "serie": 2, "carico_kg": 65, "percentuale": 40, "ripetizioni": "8", "recupero_sec": 60, "obiettivo": "Attivare il pattern motorio" },
+        { "serie": 3, "carico_kg": 100, "percentuale": 60, "ripetizioni": "5", "recupero_sec": 90, "obiettivo": "Aumentare tensione" },
+        { "serie": 4, "carico_kg": 115, "percentuale": 70, "ripetizioni": "2-3", "recupero_sec": 120, "obiettivo": "Preparare sistema nervoso" }
+      ]
+    },
+    "panca": {
+      "carico_lavoro_kg": 85,
+      "serie": [
+        { "serie": 1, "carico_kg": 20, "percentuale": null, "ripetizioni": "10-15", "recupero_sec": 60, "obiettivo": "Setup, arco, scapole" },
+        { "serie": 2, "carico_kg": 55, "percentuale": 50, "ripetizioni": "8", "recupero_sec": 60, "obiettivo": "Attivazione petto" },
+        { "serie": 3, "carico_kg": 80, "percentuale": 70, "ripetizioni": "3-5", "recupero_sec": 90, "obiettivo": "Preparazione neuromuscolare" }
+      ]
+    },
+    "rdl": {
+      "carico_lavoro_kg": 107.5,
+      "serie": [
+        { "serie": 1, "carico_kg": 20, "percentuale": null, "ripetizioni": "10", "recupero_sec": 60, "obiettivo": "Hinge pattern, stretch" },
+        { "serie": 2, "carico_kg": 70, "percentuale": 40, "ripetizioni": "8", "recupero_sec": 60, "obiettivo": "Attivazione posterior chain" },
+        { "serie": 3, "carico_kg": 90, "percentuale": 50, "ripetizioni": "5", "recupero_sec": 90, "obiettivo": "Preparazione" }
+      ]
+    }
+  },
+  "giorni": {
+    "lower_a": {
+      "nome": "LOWER A - Quad Focus",
+      "giorno": "Lunedì",
+      "muscoli_target": ["Quadricipiti", "Polpacci", "Hamstring"],
+      "esercizi": [
+        {
+          "id": "lower_a_squat",
+          "nome": "Squat",
+          "tipo": "compound",
+          "muscoli": ["Quadricipiti", "Glutei", "Core"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 4, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "6-8",
+          "carico_kg": 125,
+          "carico_percentuale": 75,
+          "carico_deload_kg": 107.5,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-240",
+          "tempo": "2/0/1",
+          "note": "Vedi protocollo WARM-UP",
+          "warmup_key": "squat"
+        },
+        {
+          "id": "lower_a_legpress",
+          "nome": "Leg Press",
+          "tipo": "compound_secondario",
+          "muscoli": ["Quadricipiti", "Glutei"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-180",
+          "tempo": "2/1/2",
+          "note": "Piedi alti per quad, ROM completo"
+        },
+        {
+          "id": "lower_a_legext",
+          "nome": "Leg Extension",
+          "tipo": "isolamento",
+          "muscoli": ["Quadricipiti"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "12-15",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60-90",
+          "tempo": "2/1/2",
+          "note": "Contrazione di picco"
+        },
+        {
+          "id": "lower_a_legcurl",
+          "nome": "Leg Curl Seduto",
+          "tipo": "isolamento",
+          "muscoli": ["Hamstring"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60-90",
+          "tempo": "2/1/2",
+          "note": "Stretch completo"
+        },
+        {
+          "id": "lower_a_calf",
+          "nome": "Calf Raise",
+          "tipo": "isolamento",
+          "muscoli": ["Polpacci"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "12-15",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "30-60",
+          "tempo": "2/2/1",
+          "note": "Pausa 2 sec in basso"
+        }
+      ]
+    },
+    "upper_a": {
+      "nome": "UPPER A - Push Focus",
+      "giorno": "Mercoledì",
+      "muscoli_target": ["Petto", "Spalle", "Tricipiti"],
+      "esercizi": [
+        {
+          "id": "upper_a_panca",
+          "nome": "Panca Piana",
+          "tipo": "compound",
+          "muscoli": ["Petto", "Tricipiti", "Deltoidi anteriori"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 4, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "6-8",
+          "carico_kg": 85,
+          "carico_percentuale": 75,
+          "carico_deload_kg": 72.5,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-240",
+          "tempo": "2/1/1",
+          "note": "Vedi protocollo WARM-UP",
+          "warmup_key": "panca"
+        },
+        {
+          "id": "upper_a_incline",
+          "nome": "Incline DB Press",
+          "tipo": "compound_secondario",
+          "muscoli": ["Petto alto", "Deltoidi anteriori"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-180",
+          "tempo": "2/1/2",
+          "note": "30° incline, stretch in basso"
+        },
+        {
+          "id": "upper_a_fly",
+          "nome": "Cable Fly",
+          "tipo": "isolamento",
+          "muscoli": ["Petto"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "12-15",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60-90",
+          "tempo": "3/1/2",
+          "note": "Adduzione completa"
+        },
+        {
+          "id": "upper_a_lateral",
+          "nome": "Lateral Raise",
+          "tipo": "isolamento",
+          "muscoli": ["Deltoidi laterali"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "15-20",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "30-60",
+          "tempo": "2/1/2",
+          "note": "Controllato, no slancio"
+        },
+        {
+          "id": "upper_a_tricep",
+          "nome": "Tricep Pushdown",
+          "tipo": "isolamento",
+          "muscoli": ["Tricipiti"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "12-15",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60",
+          "tempo": "2/1/1",
+          "note": "Gomiti fissi"
+        },
+        {
+          "id": "upper_a_facepull",
+          "nome": "Face Pull",
+          "tipo": "isolamento",
+          "muscoli": ["Deltoidi posteriori", "Trapezio"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "15-20",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "30-60",
+          "tempo": "2/1/2",
+          "note": "Rotazione esterna, postura"
+        }
+      ]
+    },
+    "lower_b": {
+      "nome": "LOWER B - Posterior Focus",
+      "giorno": "Venerdì",
+      "muscoli_target": ["Hamstring", "Glutei", "Core"],
+      "esercizi": [
+        {
+          "id": "lower_b_rdl",
+          "nome": "RDL",
+          "tipo": "compound",
+          "muscoli": ["Hamstring", "Glutei", "Erettori spinali"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 4, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "8-10",
+          "carico_kg": 107.5,
+          "carico_percentuale": 60,
+          "carico_deload_kg": 90,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-240",
+          "tempo": "3/1/2",
+          "note": "Vedi protocollo WARM-UP, stretch hamstring",
+          "warmup_key": "rdl"
+        },
+        {
+          "id": "lower_b_hipthrust",
+          "nome": "Hip Thrust",
+          "tipo": "compound_secondario",
+          "muscoli": ["Glutei", "Hamstring"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-180",
+          "tempo": "2/1/2",
+          "note": "Pausa in alto 1sec, squeeze glutei"
+        },
+        {
+          "id": "lower_b_legcurl",
+          "nome": "Leg Curl Prono",
+          "tipo": "isolamento",
+          "muscoli": ["Hamstring"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60-90",
+          "tempo": "3/1/2",
+          "note": "Eccentrica controllata"
+        },
+        {
+          "id": "lower_b_backext",
+          "nome": "Back Extension",
+          "tipo": "isolamento",
+          "muscoli": ["Erettori spinali", "Glutei"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "12-15",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60-90",
+          "tempo": "2/1/2",
+          "note": "Rinforzo catena posteriore e core"
+        },
+        {
+          "id": "lower_b_abwheel",
+          "nome": "Ab Wheel",
+          "tipo": "isolamento",
+          "muscoli": ["Core", "Retto addominale"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "8-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60-90",
+          "tempo": "2/1/2",
+          "note": "Core bracing, no iperestensione"
+        }
+      ]
+    },
+    "upper_b": {
+      "nome": "UPPER B - Pull Focus",
+      "giorno": "Sabato",
+      "muscoli_target": ["Dorsali", "Bicipiti", "Deltoidi posteriori"],
+      "esercizi": [
+        {
+          "id": "upper_b_row",
+          "nome": "Chest Supported Row",
+          "tipo": "compound",
+          "muscoli": ["Dorsali", "Romboidi", "Bicipiti"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 4, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "8-10",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-180",
+          "tempo": "2/1/2",
+          "note": "Scapole retratte, no momentum"
+        },
+        {
+          "id": "upper_b_pulldown",
+          "nome": "Lat Pulldown",
+          "tipo": "compound_secondario",
+          "muscoli": ["Dorsali", "Bicipiti"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120-180",
+          "tempo": "2/1/2",
+          "note": "Stretch completo in alto"
+        },
+        {
+          "id": "upper_b_cablerow",
+          "nome": "Cable Row Seduto",
+          "tipo": "compound_secondario",
+          "muscoli": ["Dorsali", "Romboidi"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 4, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 4, "2": 3, "3": 3, "4": 2, "5": 1, "6": 5 },
+          "recupero_sec": "120",
+          "tempo": "2/1/2",
+          "note": "Presa neutra, squeeze"
+        },
+        {
+          "id": "upper_b_reardelt",
+          "nome": "Rear Delt Fly",
+          "tipo": "isolamento",
+          "muscoli": ["Deltoidi posteriori"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "15-20",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "30-60",
+          "tempo": "2/1/2",
+          "note": "Isolamento deltoide posteriore"
+        },
+        {
+          "id": "upper_b_curl",
+          "nome": "Bicep Curl DB",
+          "tipo": "isolamento",
+          "muscoli": ["Bicipiti"],
+          "serie_per_settimana": { "1": 3, "2": 3, "3": 3, "4": 3, "5": 4, "6": 2 },
+          "ripetizioni": "10-12",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60",
+          "tempo": "2/1/2",
+          "note": "Supinazione completa"
+        },
+        {
+          "id": "upper_b_hammer",
+          "nome": "Hammer Curl",
+          "tipo": "isolamento",
+          "muscoli": ["Brachiale", "Avambracci"],
+          "serie_per_settimana": { "1": 2, "2": 2, "3": 2, "4": 2, "5": 3, "6": 1 },
+          "ripetizioni": "12-15",
+          "carico_kg": null,
+          "rir_per_settimana": { "1": 3, "2": 2, "3": 2, "4": 1, "5": 0, "6": 5 },
+          "recupero_sec": "60",
+          "tempo": "2/1/2",
+          "note": "Brachiale e avambracci"
+        }
+      ]
+    }
+  },
+  "guida_sessione": {
+    "fasi": [
+      {
+        "fase": 1,
+        "nome": "Arrivo in palestra",
+        "durata_minuti": "5-10",
+        "attivita": [
+          "3-5 min cardio leggero (bike o camminata inclinata)",
+          "Mobilità dinamica: rotazioni anche, caviglie, ginocchia",
+          "Attivazione: 10 glute bridge, 10 bodyweight squat"
+        ]
+      },
+      {
+        "fase": 2,
+        "nome": "Warm-up compound principale",
+        "durata_minuti": "10",
+        "descrizione": "Serie di avvicinamento progressive dal bilanciere scarico al carico di lavoro"
+      },
+      {
+        "fase": 3,
+        "nome": "Serie di lavoro compound",
+        "durata_minuti": "15",
+        "istruzioni": [
+          "Esegui le ripetizioni target",
+          "A fine serie chiediti: 'Quante altre rep avrei potuto fare?'",
+          "Quella risposta è il tuo RIR reale",
+          "Recupera 2-4 minuti tra le serie"
+        ]
+      },
+      {
+        "fase": 4,
+        "nome": "Esercizi successivi",
+        "durata_minuti": "35",
+        "istruzioni": [
+          "Scegli un peso che ti permetta di finire le rep con il RIR target",
+          "Se arrivi a fine serie e potevi farne altre 4+ → peso troppo leggero",
+          "Se non finisci le rep → peso troppo pesante"
+        ]
+      },
+      {
+        "fase": 5,
+        "nome": "Fine allenamento",
+        "durata_minuti": "5-8",
+        "attivita": [
+          "Stretching statico opzionale",
+          "Compilare tracking"
+        ]
+      }
+    ],
+    "durata_totale_minuti": "60-75",
+    "segnali_qualita": [
+      { "segnale": "Finisci le rep, ne avevi altre 4+", "significato": "RIR corretto per W1", "azione": "Mantieni peso" },
+      { "segnale": "Finisci le rep, ne avevi altre 2", "significato": "RIR troppo basso per W1", "azione": "Riduci 2.5-5kg" },
+      { "segnale": "Non finisci le rep", "significato": "Peso troppo alto", "azione": "Riduci 5-10kg" },
+      { "segnale": "Ti senti fresco a fine W1", "significato": "Normale", "azione": "Stai costruendo la base" },
+      { "segnale": "Ti senti distrutto a fine W1", "significato": "Hai esagerato", "azione": "Riduci volume o carico" }
+    ]
+  },
+  "autoregolazione": {
+    "regole": [
+      { "condizione": "RIR reale > target di 2+ punti per 2 settimane", "azione": "Aumenta +2.5kg" },
+      { "condizione": "RIR reale = target", "azione": "Mantieni peso" },
+      { "condizione": "RIR reale < target", "azione": "Non aumentare, valuta se ridurre" }
+    ],
+    "esempio": {
+      "target_rir": 3,
+      "rir_reale": 5,
+      "interpretazione": "Peso troppo leggero",
+      "azione": "Se succede per 2 settimane consecutive, aumenta +2.5kg"
+    }
+  }
+}
