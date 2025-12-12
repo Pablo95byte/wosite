@@ -1,36 +1,39 @@
-/* Gym Tracker PWA - Design System */
+/* Gym Tracker PWA - E-ink Optimized Design */
 
 :root {
-  /* Colors - Dark Mode (default) */
-  --background: #0a0a0b;
-  --surface: #141416;
-  --surface-elevated: #1c1c1f;
+  /* Colors - E-ink Light Mode (high contrast) */
+  --background: #ffffff;
+  --surface: #f5f5f5;
+  --surface-elevated: #ffffff;
 
-  --text-primary: #ffffff;
-  --text-secondary: #8e8e93;
-  --text-on-accent: #000000;
+  --text-primary: #000000;
+  --text-secondary: #555555;
+  --text-on-accent: #ffffff;
 
-  --accent: #0a84ff;
-  --accent-light: #409cff;
+  --accent: #000000;
+  --accent-light: #333333;
 
-  /* Semantic colors */
-  --color-success: #30d158;
-  --color-warning: #ffd60a;
-  --color-error: #ff453a;
-  --color-deload: #ffd60a;
-  --color-warmup: #ff9f0a;
+  /* Semantic colors - grayscale for e-ink */
+  --color-success: #000000;
+  --color-warning: #666666;
+  --color-error: #000000;
+  --color-deload: #888888;
+  --color-warmup: #444444;
 
-  /* Exercise type colors */
-  --color-compound: #30d158;
-  --color-compound-secondary: #64d2ff;
-  --color-isolation: #5e5ce6;
+  /* Exercise type colors - grayscale */
+  --color-compound: #000000;
+  --color-compound-secondary: #333333;
+  --color-isolation: #666666;
 
-  /* Day colors */
-  --color-lower: #ff6b6b;
-  --color-upper: #4ecdc4;
+  /* Day colors - grayscale */
+  --color-lower: #000000;
+  --color-upper: #444444;
 
   /* Surfaces for deload */
-  --surface-deload: rgba(255, 214, 10, 0.08);
+  --surface-deload: #eeeeee;
+
+  /* Border for e-ink clarity */
+  --border-color: #000000;
 
   /* Typography */
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -38,7 +41,7 @@
   font-weight: 400;
 
   /* Rendering */
-  color-scheme: dark;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -76,13 +79,13 @@ body {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
 }
 
 /* Focus states */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -100,6 +103,7 @@ button {
 
 button:disabled {
   cursor: not-allowed;
+  opacity: 0.4;
 }
 
 /* Input reset */
@@ -116,7 +120,7 @@ input, textarea, select {
 input::placeholder,
 textarea::placeholder {
   color: var(--text-secondary);
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 input::-webkit-outer-spin-button,
@@ -131,21 +135,17 @@ input[type=number] {
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-elevated);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
   background: var(--text-secondary);
+  border-radius: 4px;
 }
 
 /* Selection */
@@ -160,27 +160,6 @@ input[type=number] {
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
     padding-bottom: env(safe-area-inset-bottom);
-  }
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
   }
 }
 

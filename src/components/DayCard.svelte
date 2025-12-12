@@ -10,27 +10,18 @@
 
   $: exerciseCount = dayData.esercizi.length;
 
-  const focusColors = {
-    'lower_a': 'var(--color-lower)',
-    'upper_a': 'var(--color-upper)',
-    'lower_b': 'var(--color-lower)',
-    'upper_b': 'var(--color-upper)'
-  };
-
-  const focusIcons = {
-    'lower_a': '🦵',
-    'upper_a': '💪',
-    'lower_b': '🍑',
-    'upper_b': '🔙'
+  const dayLabels = {
+    'lower_a': 'L',
+    'upper_a': 'U',
+    'lower_b': 'L',
+    'upper_b': 'U'
   };
 </script>
 
 <button class="day-card" on:click={() => goToDay(dayKey)}>
-  <div class="card-accent" style="background: {focusColors[dayKey]}"></div>
-
   <div class="card-content">
     <div class="card-header">
-      <span class="day-icon">{focusIcons[dayKey]}</span>
+      <span class="day-badge">{dayLabels[dayKey]}</span>
       <div class="day-info">
         <h3 class="day-name">{dayData.nome.split(' - ')[0]}</h3>
         <span class="day-focus">{dayData.nome.split(' - ')[1] || ''}</span>
@@ -60,7 +51,7 @@
   </div>
 
   <div class="card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
       <polyline points="9 18 15 12 9 6"></polyline>
     </svg>
   </div>
@@ -71,27 +62,12 @@
     display: flex;
     align-items: stretch;
     width: 100%;
-    background: var(--surface-elevated);
-    border: none;
-    border-radius: 16px;
+    background: var(--background);
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
     overflow: hidden;
     cursor: pointer;
     text-align: left;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .day-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  }
-
-  .day-card:active {
-    transform: translateY(0);
-  }
-
-  .card-accent {
-    width: 6px;
-    flex-shrink: 0;
   }
 
   .card-content {
@@ -106,9 +82,17 @@
     margin-bottom: 8px;
   }
 
-  .day-icon {
-    font-size: 28px;
-    line-height: 1;
+  .day-badge {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--text-primary);
+    color: var(--background);
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 4px;
   }
 
   .day-info {
@@ -117,14 +101,15 @@
 
   .day-name {
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-primary);
     margin: 0;
   }
 
   .day-focus {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
+    font-weight: 500;
   }
 
   .day-meta {
@@ -132,10 +117,11 @@
   }
 
   .day-weekday {
-    font-size: 12px;
-    color: var(--text-secondary);
+    font-size: 13px;
+    color: var(--text-primary);
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-weight: 600;
   }
 
   .day-stats {
@@ -151,14 +137,15 @@
   }
 
   .stat-value {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--accent);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
   .stat-label {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-secondary);
+    font-weight: 500;
   }
 
   .muscles {
@@ -168,22 +155,24 @@
   }
 
   .muscle-tag {
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px 10px;
-    background: var(--surface);
-    color: var(--text-secondary);
-    border-radius: 20px;
+    background: var(--background);
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+    border-radius: 4px;
+    font-weight: 500;
   }
 
   .card-arrow {
     display: flex;
     align-items: center;
     padding: 0 16px;
-    color: var(--text-secondary);
+    color: var(--text-primary);
   }
 
   .card-arrow svg {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
   }
 </style>

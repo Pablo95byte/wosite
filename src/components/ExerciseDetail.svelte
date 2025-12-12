@@ -87,7 +87,7 @@
 <div class="exercise-detail">
   <header class="detail-header">
     <button class="back-btn" on:click={goBack} aria-label="Torna indietro">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
     </button>
@@ -99,7 +99,6 @@
 
   {#if $exerciseData}
     <div class="detail-content">
-      <!-- Parametri principali -->
       <section class="params-section">
         <div class="params-grid">
           <div class="param-card">
@@ -108,25 +107,24 @@
           </div>
           <div class="param-card">
             <span class="param-value large">{$exerciseData.ripetizioni}</span>
-            <span class="param-label">Ripetizioni</span>
+            <span class="param-label">Rep</span>
           </div>
           <div class="param-card accent">
             <span class="param-value large">{$exerciseData.rir}</span>
-            <span class="param-label">RIR Target</span>
+            <span class="param-label">RIR</span>
           </div>
         </div>
 
         {#if $exerciseData.carico_kg}
           <div class="weight-preset">
             <span class="weight-value">{$exerciseData.carico_kg} kg</span>
-            <span class="weight-percent">({$exerciseData.carico_percentuale}% del massimale)</span>
+            <span class="weight-percent">({$exerciseData.carico_percentuale}%)</span>
           </div>
         {/if}
       </section>
 
-      <!-- Dettagli esecuzione -->
       <section class="execution-section">
-        <h2 class="section-title">Esecuzione</h2>
+        <h2 class="section-title">ESECUZIONE</h2>
         <div class="execution-grid">
           <div class="execution-item">
             <span class="execution-label">Tempo</span>
@@ -139,22 +137,20 @@
         </div>
         {#if $exerciseData.note}
           <div class="note-box">
-            <span class="note-icon">💡</span>
             <span class="note-text">{$exerciseData.note}</span>
           </div>
         {/if}
       </section>
 
-      <!-- Warmup se presente -->
       {#if warmupData}
         <section class="warmup-section">
-          <h2 class="section-title">🔥 Warmup Protocol</h2>
+          <h2 class="section-title">WARMUP</h2>
           <div class="warmup-sets">
             {#each warmupData.serie as set}
               <div class="warmup-set">
-                <span class="warmup-set-num">Set {set.serie}</span>
+                <span class="warmup-set-num">{set.serie}</span>
                 <span class="warmup-set-weight">{set.carico_kg} kg</span>
-                <span class="warmup-set-reps">× {set.ripetizioni}</span>
+                <span class="warmup-set-reps">x {set.ripetizioni}</span>
                 <span class="warmup-set-rest">{set.recupero_sec}s</span>
               </div>
             {/each}
@@ -162,9 +158,8 @@
         </section>
       {/if}
 
-      <!-- Log peso -->
       <section class="log-section">
-        <h2 class="section-title">Log Allenamento</h2>
+        <h2 class="section-title">LOG</h2>
 
         <div class="log-form">
           <div class="input-group">
@@ -203,31 +198,30 @@
           </div>
 
           <div class="input-group">
-            <label for="notes">Note (opzionale)</label>
+            <label for="notes">Note</label>
             <textarea
               id="notes"
               bind:value={notes}
-              placeholder="Es: Difficoltà a fine serie, buon feeling..."
+              placeholder="Note..."
               rows="2"
             ></textarea>
           </div>
 
           <button class="save-btn" on:click={handleSave} class:success={showSuccess}>
             {#if showSuccess}
-              ✓ Salvato!
+              SALVATO
             {:else}
-              Salva Log
+              SALVA
             {/if}
           </button>
         </div>
       </section>
 
-      <!-- Storico -->
       {#if history.length > 0}
         <section class="history-section">
           <button class="history-toggle" on:click={() => showHistory = !showHistory}>
-            <span>Storico ({history.length})</span>
-            <svg class:rotated={showHistory} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <span>STORICO ({history.length})</span>
+            <svg class:rotated={showHistory} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
@@ -236,14 +230,9 @@
             <div class="history-list">
               {#each history.slice().reverse() as entry}
                 <div class="history-item">
-                  <div class="history-main">
-                    <span class="history-date">{formatDate(entry.date)}</span>
-                    <span class="history-week">W{entry.week}</span>
-                    <span class="history-weight">{entry.weight} kg</span>
-                    {#if entry.reps}
-                      <span class="history-reps">× {entry.reps}</span>
-                    {/if}
-                  </div>
+                  <span class="history-date">{formatDate(entry.date)}</span>
+                  <span class="history-week">W{entry.week}</span>
+                  <span class="history-weight">{entry.weight} kg</span>
                   {#if entry.rirActual !== null}
                     <span class="history-rir">RIR {entry.rirActual}</span>
                   {/if}
@@ -254,17 +243,16 @@
         </section>
       {/if}
 
-      <!-- Navigazione esercizi -->
       <nav class="exercise-nav">
         <button
           class="nav-btn"
           on:click={goToPrevExercise}
           disabled={$selectedExerciseIndex === 0}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
-          Precedente
+          PREC
         </button>
         <span class="nav-indicator">
           {$selectedExerciseIndex + 1} / {$dayData?.esercizi.length || 0}
@@ -274,8 +262,8 @@
           on:click={goToNextExercise}
           disabled={$selectedExerciseIndex >= ($dayData?.esercizi.length || 0) - 1}
         >
-          Successivo
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          SUCC
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
@@ -294,8 +282,9 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 20px;
-    background: var(--surface-elevated);
+    padding: 16px 20px;
+    background: var(--background);
+    border-bottom: 2px solid var(--text-primary);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -304,9 +293,9 @@
   .back-btn {
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: var(--surface);
+    border-radius: 8px;
+    border: 2px solid var(--text-primary);
+    background: var(--background);
     color: var(--text-primary);
     cursor: pointer;
     display: flex;
@@ -325,15 +314,16 @@
   }
 
   .exercise-title {
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
     color: var(--text-primary);
     margin: 0;
   }
 
   .exercise-subtitle {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
+    font-weight: 500;
   }
 
   .detail-content {
@@ -345,10 +335,9 @@
   }
 
   .section-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
     letter-spacing: 1px;
     margin: 0 0 12px 0;
   }
@@ -361,24 +350,25 @@
   }
 
   .param-card {
-    background: var(--surface-elevated);
+    background: var(--background);
+    border: 2px solid var(--text-primary);
     padding: 16px;
-    border-radius: 12px;
+    border-radius: 8px;
     text-align: center;
   }
 
   .param-card.accent {
-    background: var(--accent);
+    background: var(--text-primary);
   }
 
   .param-card.accent .param-value,
   .param-card.accent .param-label {
-    color: var(--text-on-accent);
+    color: var(--background);
   }
 
   .param-value.large {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 32px;
+    font-weight: 900;
     color: var(--text-primary);
     display: block;
     line-height: 1;
@@ -391,25 +381,28 @@
     letter-spacing: 0.5px;
     margin-top: 4px;
     display: block;
+    font-weight: 600;
   }
 
   .weight-preset {
-    background: var(--surface-elevated);
+    background: var(--background);
+    border: 2px solid var(--text-primary);
     padding: 12px 16px;
-    border-radius: 12px;
+    border-radius: 8px;
     text-align: center;
   }
 
   .weight-preset .weight-value {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--accent);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--text-primary);
   }
 
   .weight-preset .weight-percent {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
     margin-left: 8px;
+    font-weight: 500;
   }
 
   .execution-grid {
@@ -420,9 +413,10 @@
   }
 
   .execution-item {
-    background: var(--surface-elevated);
+    background: var(--background);
+    border: 2px solid var(--text-primary);
     padding: 12px 16px;
-    border-radius: 12px;
+    border-radius: 8px;
   }
 
   .execution-label {
@@ -431,44 +425,33 @@
     color: var(--text-secondary);
     text-transform: uppercase;
     margin-bottom: 4px;
+    font-weight: 600;
   }
 
   .execution-value {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
     color: var(--text-primary);
   }
 
   .note-box {
-    background: var(--surface-elevated);
+    background: var(--surface);
+    border: 1px solid var(--text-secondary);
     padding: 12px 16px;
-    border-radius: 12px;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
-  .note-icon {
-    font-size: 16px;
-    flex-shrink: 0;
+    border-radius: 8px;
   }
 
   .note-text {
     font-size: 14px;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     line-height: 1.4;
   }
 
   .warmup-section {
-    background: var(--surface-elevated);
+    background: var(--background);
     padding: 16px;
-    border-radius: 16px;
-    border: 1px solid var(--color-warmup);
-  }
-
-  .warmup-section .section-title {
-    color: var(--color-warmup);
-    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 2px solid var(--text-primary);
   }
 
   .warmup-sets {
@@ -483,38 +466,47 @@
     gap: 12px;
     padding: 10px 12px;
     background: var(--surface);
-    border-radius: 8px;
+    border: 1px solid var(--text-secondary);
+    border-radius: 4px;
   }
 
   .warmup-set-num {
-    font-size: 12px;
-    color: var(--text-secondary);
-    min-width: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    width: 24px;
+    height: 24px;
+    background: var(--text-primary);
+    color: var(--background);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .warmup-set-weight {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-primary);
-    min-width: 60px;
+    min-width: 70px;
   }
 
   .warmup-set-reps {
     color: var(--text-secondary);
     flex: 1;
+    font-weight: 500;
   }
 
   .warmup-set-rest {
     font-size: 12px;
     color: var(--text-secondary);
-    background: var(--surface-elevated);
-    padding: 4px 8px;
-    border-radius: 12px;
+    font-weight: 500;
   }
 
   .log-section {
-    background: var(--surface-elevated);
+    background: var(--background);
     padding: 20px;
-    border-radius: 16px;
+    border-radius: 8px;
+    border: 2px solid var(--text-primary);
   }
 
   .log-form {
@@ -531,32 +523,34 @@
 
   .input-group label {
     font-size: 12px;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    font-weight: 700;
   }
 
   .input-group input,
   .input-group textarea {
-    background: var(--surface);
-    border: 2px solid transparent;
-    border-radius: 12px;
+    background: var(--background);
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
     padding: 14px 16px;
-    font-size: 18px;
+    font-size: 20px;
     color: var(--text-primary);
     font-family: inherit;
-    transition: border-color 0.2s ease;
+    font-weight: 600;
   }
 
   .input-group input:focus,
   .input-group textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-width: 3px;
   }
 
   .input-group textarea {
     font-size: 14px;
     resize: none;
+    font-weight: 500;
   }
 
   .input-row {
@@ -566,33 +560,30 @@
   }
 
   .input-group.small input {
-    font-size: 16px;
+    font-size: 18px;
     padding: 12px 14px;
   }
 
   .save-btn {
-    background: var(--accent);
-    color: var(--text-on-accent);
+    background: var(--text-primary);
+    color: var(--background);
     border: none;
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 16px;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .save-btn:hover {
-    opacity: 0.9;
+    letter-spacing: 1px;
   }
 
   .save-btn.success {
-    background: var(--color-success);
+    background: var(--text-secondary);
   }
 
   .history-section {
-    background: var(--surface-elevated);
-    border-radius: 16px;
+    background: var(--background);
+    border-radius: 8px;
+    border: 2px solid var(--text-primary);
     overflow: hidden;
   }
 
@@ -605,15 +596,15 @@
     background: none;
     border: none;
     color: var(--text-primary);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
+    letter-spacing: 1px;
   }
 
   .history-toggle svg {
     width: 20px;
     height: 20px;
-    transition: transform 0.2s ease;
   }
 
   .history-toggle svg.rotated {
@@ -626,50 +617,41 @@
 
   .history-item {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 12px;
-    background: var(--surface);
-    border-radius: 8px;
-    margin-bottom: 6px;
-  }
-
-  .history-main {
-    display: flex;
     align-items: center;
     gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--text-secondary);
+    border-radius: 4px;
+    margin-bottom: 6px;
   }
 
   .history-date {
     font-size: 13px;
     color: var(--text-secondary);
     min-width: 50px;
+    font-weight: 500;
   }
 
   .history-week {
     font-size: 11px;
-    background: var(--accent);
-    color: var(--text-on-accent);
+    background: var(--text-primary);
+    color: var(--background);
     padding: 2px 6px;
-    border-radius: 8px;
+    border-radius: 4px;
+    font-weight: 700;
   }
 
   .history-weight {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-primary);
-  }
-
-  .history-reps {
-    color: var(--text-secondary);
-    font-size: 13px;
+    flex: 1;
   }
 
   .history-rir {
     font-size: 12px;
-    background: var(--surface-elevated);
-    padding: 4px 8px;
-    border-radius: 8px;
     color: var(--text-secondary);
+    font-weight: 600;
   }
 
   .exercise-nav {
@@ -677,8 +659,9 @@
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    background: var(--surface-elevated);
-    border-radius: 16px;
+    background: var(--background);
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
     margin-top: 24px;
   }
 
@@ -687,17 +670,18 @@
     align-items: center;
     gap: 8px;
     background: none;
-    border: none;
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 500;
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
-    padding: 8px;
+    padding: 10px 14px;
+    letter-spacing: 0.5px;
   }
 
   .exercise-nav .nav-btn:disabled {
-    color: var(--text-secondary);
-    opacity: 0.5;
+    opacity: 0.3;
     cursor: not-allowed;
   }
 
@@ -707,7 +691,8 @@
   }
 
   .nav-indicator {
-    font-size: 13px;
-    color: var(--text-secondary);
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 700;
   }
 </style>

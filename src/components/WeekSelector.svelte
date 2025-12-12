@@ -66,13 +66,14 @@
 <style>
   .week-selector {
     background: var(--surface-elevated);
-    border-radius: 16px;
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
   }
 
   .week-selector.deload {
-    border: 2px solid var(--color-deload);
+    border: 3px solid var(--text-primary);
     background: var(--surface-deload);
   }
 
@@ -84,22 +85,16 @@
   }
 
   .nav-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: var(--surface);
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    border: 2px solid var(--text-primary);
+    background: var(--background);
     color: var(--text-primary);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
-  }
-
-  .nav-btn:hover:not(:disabled) {
-    background: var(--accent);
-    color: var(--text-on-accent);
   }
 
   .nav-btn:disabled {
@@ -122,11 +117,12 @@
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-weight: 600;
   }
 
   .week-number {
-    font-size: 48px;
-    font-weight: 700;
+    font-size: 56px;
+    font-weight: 900;
     color: var(--text-primary);
     line-height: 1;
   }
@@ -134,21 +130,21 @@
   .week-total {
     font-size: 14px;
     color: var(--text-secondary);
+    font-weight: 500;
   }
 
   .progress-bar {
-    height: 6px;
+    height: 12px;
     background: var(--surface);
-    border-radius: 3px;
+    border: 2px solid var(--text-primary);
+    border-radius: 6px;
     overflow: hidden;
     margin-bottom: 16px;
   }
 
   .progress-fill {
     height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    transition: width 0.3s ease;
+    background: var(--text-primary);
   }
 
   .week-focus {
@@ -162,18 +158,19 @@
   }
 
   .deload-badge {
-    background: var(--color-deload);
-    color: #000;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 11px;
+    background: var(--text-primary);
+    color: var(--background);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
   }
 
   .focus-text {
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-size: 14px;
+    font-weight: 500;
   }
 
   .week-params {
@@ -186,8 +183,9 @@
     text-align: center;
     flex: 1;
     padding: 12px 8px;
-    background: var(--surface);
-    border-radius: 12px;
+    background: var(--background);
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
   }
 
   .param-label {
@@ -197,11 +195,12 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 4px;
+    font-weight: 600;
   }
 
   .param-value {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
     color: var(--text-primary);
   }
 </style>
